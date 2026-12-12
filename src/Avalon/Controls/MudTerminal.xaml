@@ -207,11 +207,22 @@
             BorderThickness=".9,1,.9,0"
             ClipToBounds="True"
             Visibility="Collapsed">
+            <Border.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Click="StatBarProperties_OnClick" Header="Properties">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE90F;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </Border.ContextMenu>
             <Grid>
                 <ItemsControl
                     x:Name="StatBarItems"
                     AutomationProperties.Name="Stat bar"
                     Focusable="False"
+                    FontFamily="{Binding AppSettings.StatBar.Font, FallbackValue=Segoe UI, TargetNullValue=Segoe UI}"
+                    FontSize="{Binding AppSettings.StatBar.FontSize, FallbackValue=12}"
                     LostMouseCapture="StatBarItems_OnLostMouseCapture"
                     PreviewMouseLeftButtonDown="StatBarItems_OnPreviewMouseLeftButtonDown"
                     PreviewMouseLeftButtonUp="StatBarItems_OnPreviewMouseLeftButtonUp"

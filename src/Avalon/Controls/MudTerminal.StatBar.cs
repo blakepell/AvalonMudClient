@@ -38,6 +38,15 @@ public partial class MudTerminal
 
     private void Game_OnVariablesChanged(object? sender, PropertyChangedEventArgs e) => BindStatBar();
 
+    /// <summary>
+    /// Opens the stat bar's appearance settings in the Properties window.
+    /// </summary>
+    private void StatBarProperties_OnClick(object sender, RoutedEventArgs e)
+    {
+        _settings.StatBar ??= new StatBarSettings();
+        ViewModels.AppCommands.ShowProperties(_settings.StatBar);
+    }
+
     private void BindStatBar()
     {
         EndStatBarDrag(commit: false);

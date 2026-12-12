@@ -131,6 +131,15 @@ namespace Avalon.Models
         public partial SolidColorBrush CommandBoxForegroundColor { get; set; } = Brushes.White;
 
         /// <summary>
+        /// Gets or sets the appearance of the stat bar shown above the command input.
+        /// </summary>
+        [property: Category("Stat Bar")]
+        [property: DisplayName("Stat Bar")]
+        [property: Description("The font and font size of the stat bar shown above the command input.")]
+        [ObservableProperty]
+        public partial StatBarSettings StatBar { get; set; } = new();
+
+        /// <summary>
         /// Default font size for UI elements.
         /// </summary>
         [property: Category("UI")]
