@@ -75,15 +75,51 @@ public sealed class VariableTools
                 game.Variables.Add(item);
             }
 
-            if (value is not null) item.Value = value;
-            if (label is not null) item.Label = label;
-            if (isVisible is { } visible) item.IsVisible = visible;
-            if (statBarVisible is { } statBar) item.StatBarVisible = statBar;
-            if (displayOrder is { } order) item.DisplayOrder = order;
-            if (foregroundColor is not null) item.ForegroundColor = foreground;
-            if (backgroundColor is not null) item.BackgroundColor = background;
-            if (onChangeEvent is not null) item.OnChangeEvent = string.IsNullOrWhiteSpace(onChangeEvent) ? null : onChangeEvent;
-            if (package is not null) item.Package = package;
+            if (value is not null)
+            {
+                item.Value = value;
+            }
+
+            if (label is not null)
+            {
+                item.Label = label;
+            }
+
+            if (isVisible is { } visible)
+            {
+                item.IsVisible = visible;
+            }
+
+            if (statBarVisible is { } statBar)
+            {
+                item.StatBarVisible = statBar;
+            }
+
+            if (displayOrder is { } order)
+            {
+                item.DisplayOrder = order;
+            }
+
+            if (foregroundColor is not null)
+            {
+                item.ForegroundColor = foreground;
+            }
+
+            if (backgroundColor is not null)
+            {
+                item.BackgroundColor = background;
+            }
+
+            if (onChangeEvent is not null)
+            {
+                item.OnChangeEvent = string.IsNullOrWhiteSpace(onChangeEvent) ? null : onChangeEvent;
+            }
+
+            if (package is not null)
+            {
+                item.Package = package;
+            }
+
             return Result(game, item, created ? "created" : "updated");
         });
 

@@ -104,16 +104,56 @@ public sealed class AliasTools
                 McpContext.RequireValidSyntax(command ?? item.Command, hasPlaceholders: true);
             }
 
-            if (newExpression is not null) item.AliasExpression = newExpression;
-            if (command is not null) item.Command = command;
-            if (newExecuteAs is { } type) item.ExecuteAs = type;
-            if (group is not null) item.Group = group;
-            if (character is not null) item.Character = character;
-            if (enabled is { } on) item.Enabled = on;
-            if (sortOrder is { } order) item.SortOrder = order;
-            if (buttonVisible is { } visible) item.ButtonVisible = visible;
-            if (buttonLabel is not null) item.ButtonLabel = buttonLabel;
-            if (package is not null) item.Package = package;
+            if (newExpression is not null)
+            {
+                item.AliasExpression = newExpression;
+            }
+
+            if (command is not null)
+            {
+                item.Command = command;
+            }
+
+            if (newExecuteAs is { } type)
+            {
+                item.ExecuteAs = type;
+            }
+
+            if (group is not null)
+            {
+                item.Group = group;
+            }
+
+            if (character is not null)
+            {
+                item.Character = character;
+            }
+
+            if (enabled is { } on)
+            {
+                item.Enabled = on;
+            }
+
+            if (sortOrder is { } order)
+            {
+                item.SortOrder = order;
+            }
+
+            if (buttonVisible is { } visible)
+            {
+                item.ButtonVisible = visible;
+            }
+
+            if (buttonLabel is not null)
+            {
+                item.ButtonLabel = buttonLabel;
+            }
+
+            if (package is not null)
+            {
+                item.Package = package;
+            }
+
             return Result(game, item, "updated");
         });
 

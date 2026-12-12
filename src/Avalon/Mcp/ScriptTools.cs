@@ -134,11 +134,31 @@ public sealed partial class ScriptTools
                 McpContext.RequireValidSyntax(code, hasPlaceholders: false);
             }
 
-            if (newName is not null) item.Name = newName;
-            if (code is not null) item.Code = code;
-            if (description is not null) item.Description = description;
-            if (gmcpPackage is not null) item.GmcpPackage = string.IsNullOrWhiteSpace(gmcpPackage) ? null : gmcpPackage.Trim();
-            if (package is not null) item.Package = package;
+            if (newName is not null)
+            {
+                item.Name = newName;
+            }
+
+            if (code is not null)
+            {
+                item.Code = code;
+            }
+
+            if (description is not null)
+            {
+                item.Description = description;
+            }
+
+            if (gmcpPackage is not null)
+            {
+                item.GmcpPackage = string.IsNullOrWhiteSpace(gmcpPackage) ? null : gmcpPackage.Trim();
+            }
+
+            if (package is not null)
+            {
+                item.Package = package;
+            }
+
             return Result(game, item, "updated");
         });
 

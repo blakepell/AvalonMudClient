@@ -54,10 +54,26 @@ internal static partial class AnsiText
     public static void AppendStyle(StringBuilder text, AnsiStyle style)
     {
         text.Append("\x1b[0");
-        if (style.Bold) text.Append(";1");
-        if (style.Italic) text.Append(";3");
-        if (style.Underline) text.Append(";4");
-        if (style.Inverse) text.Append(";7");
+        if (style.Bold)
+        {
+            text.Append(";1");
+        }
+
+        if (style.Italic)
+        {
+            text.Append(";3");
+        }
+
+        if (style.Underline)
+        {
+            text.Append(";4");
+        }
+
+        if (style.Inverse)
+        {
+            text.Append(";7");
+        }
+
         AppendColor(style.Foreground, 38);
         AppendColor(style.Background, 48);
         text.Append('m');

@@ -135,22 +135,82 @@ public sealed class TriggerTools
             var type = executeAs is null ? item.ExecuteAs : McpContext.ParseExecuteAs(executeAs);
             CheckCommand(command ?? item.Command, type, lineTransformer ?? item.LineTransformer);
 
-            if (pattern is not null) item.Pattern = pattern;
-            if (command is not null) item.Command = command;
-            if (name is not null) item.Name = name;
+            if (pattern is not null)
+            {
+                item.Pattern = pattern;
+            }
+
+            if (command is not null)
+            {
+                item.Command = command;
+            }
+
+            if (name is not null)
+            {
+                item.Name = name;
+            }
+
             item.ExecuteAs = type;
-            if (group is not null) item.Group = group;
-            if (character is not null) item.Character = character;
-            if (priority is { } order) item.Priority = order;
-            if (enabled is { } on) item.Enabled = on;
-            if (isSilent is { } silent) item.IsSilent = silent;
-            if (gag is { } hide) item.Gag = hide;
-            if (stopProcessing is { } stop) item.StopProcessing = stop;
-            if (disableAfterTriggered is { } once) item.DisableAfterTriggered = once;
-            if (variableReplacement is { } replace) item.VariableReplacement = replace;
-            if (lineTransformer is { } transform) item.LineTransformer = transform;
-            if (temp is { } isTemp) item.Temp = isTemp;
-            if (package is not null) item.Package = package;
+            if (group is not null)
+            {
+                item.Group = group;
+            }
+
+            if (character is not null)
+            {
+                item.Character = character;
+            }
+
+            if (priority is { } order)
+            {
+                item.Priority = order;
+            }
+
+            if (enabled is { } on)
+            {
+                item.Enabled = on;
+            }
+
+            if (isSilent is { } silent)
+            {
+                item.IsSilent = silent;
+            }
+
+            if (gag is { } hide)
+            {
+                item.Gag = hide;
+            }
+
+            if (stopProcessing is { } stop)
+            {
+                item.StopProcessing = stop;
+            }
+
+            if (disableAfterTriggered is { } once)
+            {
+                item.DisableAfterTriggered = once;
+            }
+
+            if (variableReplacement is { } replace)
+            {
+                item.VariableReplacement = replace;
+            }
+
+            if (lineTransformer is { } transform)
+            {
+                item.LineTransformer = transform;
+            }
+
+            if (temp is { } isTemp)
+            {
+                item.Temp = isTemp;
+            }
+
+            if (package is not null)
+            {
+                item.Package = package;
+            }
+
             return Result(game, item, "updated");
         });
 
