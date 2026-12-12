@@ -276,6 +276,19 @@ public sealed class TerminalScriptCommands(Interpreter interpreter)
     }
 
     /// <summary>
+    /// Sets the foreground and background colors a variable shows in the Variables window and on the stat bar.
+    /// An empty color clears it.
+    /// </summary>
+    public void SetVariableColors(string key, string? foregroundColor, string? backgroundColor)
+    {
+        if (interpreter.FindVariable(key) is { } variable)
+        {
+            variable.ForegroundColor = string.IsNullOrWhiteSpace(foregroundColor) ? null : GetBrush(foregroundColor);
+            variable.BackgroundColor = string.IsNullOrWhiteSpace(backgroundColor) ? null : GetBrush(backgroundColor);
+        }
+    }
+
+    /// <summary>
     /// Removes a variable.
     /// </summary>
     public void RemoveVariable(string key) => interpreter.RemoveVariable(key);

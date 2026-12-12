@@ -42,6 +42,7 @@ public sealed class VariableTools
         [Description(CharacterDescription)] string character = "",
         [Description("The label shown in the Variables window in place of the key.")] string? label = null,
         [Description("Whether the variable is shown in the Variables window.")] bool? isVisible = null,
+        [Description("Whether the variable is shown as a shield on the stat bar above the command input.")] bool? statBarVisible = null,
         [Description("The position in the Variables window, lowest first.")] int? displayOrder = null,
         [Description("The value's color in the Variables window as hex, such as #00FF00. Empty to clear.")] string? foregroundColor = null,
         [Description("The row's background color in the Variables window as hex. Empty to clear.")] string? backgroundColor = null,
@@ -77,6 +78,7 @@ public sealed class VariableTools
             if (value is not null) item.Value = value;
             if (label is not null) item.Label = label;
             if (isVisible is { } visible) item.IsVisible = visible;
+            if (statBarVisible is { } statBar) item.StatBarVisible = statBar;
             if (displayOrder is { } order) item.DisplayOrder = order;
             if (foregroundColor is not null) item.ForegroundColor = foreground;
             if (backgroundColor is not null) item.BackgroundColor = background;
@@ -124,6 +126,7 @@ public sealed class VariableTools
         character = variable.Character,
         label = variable.Label,
         isVisible = variable.IsVisible,
+        statBarVisible = variable.StatBarVisible,
         displayOrder = variable.DisplayOrder,
         foregroundColor = McpContext.FormatBrush(variable.ForegroundColor),
         backgroundColor = McpContext.FormatBrush(variable.BackgroundColor),

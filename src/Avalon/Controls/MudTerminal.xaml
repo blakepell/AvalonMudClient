@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:edit="http://icsharpcode.net/sharpdevelop/avalonedit"
     xmlns:local="clr-namespace:Avalon.Controls"
+    xmlns:models="clr-namespace:Avalon.Models"
     xmlns:mosaic="http://schemas.apexgate.net/wpf/mosaic"
     x:Name="Self"
     Background="#363636"
@@ -126,6 +127,7 @@
     <Grid Background="#363636">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="29" />
         </Grid.RowDefinitions>
 
@@ -195,9 +197,42 @@
             </Grid>
         </UniformGrid>
 
+        <!--  Stat bar: a shield for every variable marked Stat Bar Visible, hidden when there are none  -->
+        <Border
+            x:Name="StatBar"
+            Grid.Row="1"
+            Padding="6,4"
+            Background="{Binding AppSettings.CommandBoxBackgroundColor}"
+            BorderBrush="#444444"
+            BorderThickness=".9,1,.9,0"
+            ClipToBounds="True"
+            Visibility="Collapsed">
+            <ItemsControl
+                x:Name="StatBarItems"
+                AutomationProperties.Name="Stat bar"
+                Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type models:Variable}">
+                        <mosaic:Shield
+                            Margin="0,0,6,0"
+                            Label="{Binding DisplayLabel}"
+                            ToolTip="{Binding Key}"
+                            Value="{Binding Value}"
+                            ValueBackgroundBrush="{Binding BackgroundColor, TargetNullValue={x:Static Brushes.CornflowerBlue}}"
+                            ValueForegroundBrush="{Binding ForegroundColor, TargetNullValue={x:Static Brushes.White}}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
         <Border
             x:Name="CommandInput"
-            Grid.Row="1"
+            Grid.Row="2"
             Background="{Binding AppSettings.CommandBoxBackgroundColor}"
             BorderBrush="#444444"
             BorderThickness=".9,1,.9,0"

@@ -122,6 +122,7 @@ public partial class MudTerminal : UserControl, IDisposable, ITerminalHost
         Game.ViewModel.Character = Character = NullIfEmpty(Interpreter.GetVariable("Character"));
         PropertyChangedEventManager.AddHandler(Game.ViewModel, ProfileViewModel_OnCharacterChanged, nameof(ProfileViewModel.Character));
         AlertsHost.ItemsSource = Alerts;
+        InitializeStatBar();
 
         // CommandBox setup
         Input.TextArea.TextView.Options.EnableEmailHyperlinks = false;
@@ -420,6 +421,7 @@ public partial class MudTerminal : UserControl, IDisposable, ITerminalHost
         PropertyChangedEventManager.RemoveHandler(Game.ViewModel, ProfileViewModel_OnCharacterChanged, nameof(ProfileViewModel.Character));
         PropertyChangedEventManager.RemoveHandler(_settings, Settings_OnPropertyChanged, nameof(AppSettings.ColorTheme));
         PropertyChangedEventManager.RemoveHandler(_transcript.Palette, Palette_OnPropertyChanged, string.Empty);
+        DisposeStatBar();
     }
 
     /// <summary>

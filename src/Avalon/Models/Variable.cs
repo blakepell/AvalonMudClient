@@ -76,6 +76,16 @@ public partial class Variable : ObservableObject, IEditableModel
     public partial bool IsVisible { get; set; }
 
     /// <summary>
+    /// Gets or sets whether the variable shows as a shield on the terminal's stat bar.
+    /// </summary>
+    [property: Display(Name = "Stat Bar Visible")]
+    [property: Description("If the variable is shown as a stat on the bar above the command input, using its foreground and background colors.")]
+    [property: DataListColumn(Name = "Stat Bar", Width = 60, CheckBox = true)]
+    [property: ModelEditor]
+    [ObservableProperty, JsonPropertyName("StatBarVisible")]
+    public partial bool StatBarVisible { get; set; }
+
+    /// <summary>
     /// Gets or sets the value color in the Variables window.
     /// </summary>
     [property: Display(Name = "Foreground Color")]
