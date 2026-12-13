@@ -1,12 +1,13 @@
-namespace Avalon.Scripting;
-
-/// <summary>
-/// Specifies the language used by a saved script.
-/// </summary>
-public enum ScriptType
+namespace Avalon.Scripting
 {
     /// <summary>
-    /// Runs JavaScript through the Mosaic scripting engine.
+    /// Specifies the language used by a saved script.
     /// </summary>
-    JavaScript = 0
+    public enum ScriptType
+    {
+        /// <summary>
+        /// Runs JavaScript through the Mosaic scripting engine.
+        /// </summary>
+        JavaScript = 0
+    }
 }

@@ -1,7 +1,7 @@
+using System.Windows;
 using Argus.Memory;
 using Avalon.Models;
 using Mosaic.UI.Wpf.Logging;
-using System.Windows;
 
 namespace Avalon
 {

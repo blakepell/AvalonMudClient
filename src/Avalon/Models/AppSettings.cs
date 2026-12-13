@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
+using System.Windows.Media;
 using Argus.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Mosaic.UI.Wpf;
@@ -9,7 +10,6 @@ using Mosaic.UI.Wpf.Controls;
 using Mosaic.UI.Wpf.Interfaces;
 using Mosaic.UI.Wpf.Json;
 using Mosaic.UI.Wpf.Logging;
-using System.Windows.Media;
 
 namespace Avalon.Models
 {

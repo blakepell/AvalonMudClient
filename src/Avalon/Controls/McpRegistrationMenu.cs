@@ -1,32 +1,33 @@
 using System.Windows;
 using Mosaic.UI.Wpf.Controls;
 
-namespace Avalon.Controls;
-
-/// <summary>
-/// Raises the AI menu's open event when a mirrored ribbon presentation is opened.
-/// </summary>
-public class McpRegistrationMenu : RibbonMenuButton
+namespace Avalon.Controls
 {
-    /// <inheritdoc />
-    public override FrameworkElement? CreatePresentation(RibbonPresentationKind kind)
+    /// <summary>
+    /// Raises the AI menu's open event when a mirrored ribbon presentation is opened.
+    /// </summary>
+    public class McpRegistrationMenu : RibbonMenuButton
     {
-        var presentation = base.CreatePresentation(kind);
-        if (presentation is RibbonMenuItem submenu)
+        /// <inheritdoc />
+        public override FrameworkElement? CreatePresentation(RibbonPresentationKind kind)
         {
-            submenu.SubmenuOpened += (_, e) =>
+            var presentation = base.CreatePresentation(kind);
+            if (presentation is RibbonMenuItem submenu)
             {
-                if (e.Source == submenu)
+                submenu.SubmenuOpened += (_, e) =>
                 {
-                    RaiseEvent(new RoutedEventArgs(DropDownOpenedEvent, this));
-                }
-            };
-        }
-        else if (presentation is RibbonMenuButton menu)
-        {
-            menu.DropDownOpened += (_, _) => RaiseEvent(new RoutedEventArgs(DropDownOpenedEvent, this));
-        }
+                    if (e.Source == submenu)
+                    {
+                        RaiseEvent(new RoutedEventArgs(DropDownOpenedEvent, this));
+                    }
+                };
+            }
+            else if (presentation is RibbonMenuButton menu)
+            {
+                menu.DropDownOpened += (_, _) => RaiseEvent(new RoutedEventArgs(DropDownOpenedEvent, this));
+            }
 
-        return presentation;
+            return presentation;
+        }
     }
 }

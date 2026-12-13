@@ -115,7 +115,7 @@ namespace Avalon
                 }
             }
 
-            // CenterScreen uses the monitor under the mouse. WorkArea belongs to the primary monitor.
+            // CenterScreen uses the monitor under the mouse.  WorkArea belongs to the primary monitor.
             var workArea = SystemParameters.WorkArea;
             Width = Math.Min(Width, workArea.Width);
             Height = Math.Min(Height, workArea.Height);
@@ -243,6 +243,7 @@ namespace Avalon
                     SetActiveTerminal(_terminalDocuments.Values.FirstOrDefault(item => item.IsSelected)?.Content as MudTerminal
                         ?? _terminalDocuments.Values.LastOrDefault()?.Content as MudTerminal);
                 }
+
                 if (!SkipSaveOnExit)
                 {
                     AppCommands.Save();
@@ -272,7 +273,7 @@ namespace Avalon
         }
 
         /// <summary>
-        /// Keeps the status bar on the game document that is showing. Tool windows becoming active
+        /// Keeps the status bar on the game document that is showing.  Tool windows becoming active
         /// leave the last game terminal in place, like Continuum.
         /// </summary>
         private void WorkspaceDock_OnActiveContentChanged(object? sender, EventArgs e)
@@ -564,6 +565,7 @@ namespace Avalon
                     document.IsActive = true;
                     (document.Content as MudTerminal)?.FocusInput();
                 }
+
                 return;
             }
 
@@ -583,6 +585,7 @@ namespace Avalon
             {
                 pane.Show();
             }
+
             pane.IsSelected = true;
             if (focus)
             {
@@ -843,12 +846,13 @@ namespace Avalon
                         AppCommands.Save();
                     }
 
-                    // Source definitions are cached by the terminal. Event scripts are read when the event fires.
+                    // Source definitions are cached by the terminal.  Event scripts are read when the event fires.
                     if (target is SourceCode && profile is not null &&
                         _terminalDocuments.TryGetValue(profile, out var ownerDocument) && ownerDocument.Content is MudTerminal ownerTerminal)
                     {
                         ownerTerminal.Interpreter.RefreshScripts();
                     }
+
                     return Task.CompletedTask;
                 };
             }
@@ -903,6 +907,7 @@ namespace Avalon
                 };
                 DocumentPane.Children.Add(existing);
             }
+
             existing.IsActive = true;
         }
 

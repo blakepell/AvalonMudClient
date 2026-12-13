@@ -1,18 +1,18 @@
-using System.Windows.Markup;
-using Avalon.Controls;
-using Argus.Memory;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Markup;
+using Argus.Memory;
+using Avalon.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Mosaic.UI.Wpf;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Avalon.Models
 {
     /// <summary>
     /// A static instance application view model that can be used for observable
-    /// app settings. The AppViewModel is generally not persisted beyond the execution
+    /// app settings.  The AppViewModel is generally not persisted beyond the execution
     /// run of the app.
     /// </summary>
     public partial class AppViewModel : ObservableObject
@@ -38,7 +38,7 @@ namespace Avalon.Models
         public Mcp.McpServerHost McpServer { get; } = new();
 
         /// <summary>
-        /// The game terminal whose document is currently showing, used by the status bar. Null when no
+        /// The game terminal whose document is currently showing, used by the status bar.  Null when no
         /// game is open.
         /// </summary>
         [ObservableProperty]
