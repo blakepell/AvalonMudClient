@@ -13,11 +13,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Argus.Core" Version="2026.7.21.1" />
-    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
-    <PackageReference Include="MosaicUIWpf" Version="2026.12.12.1" />
-    <PackageReference Include="MosaicUIWpf.AvalonDock" Version="2026.12.12.1" />
-    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="Argus.Core" Version="2026.12.21.1" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageReference Include="MosaicUIWpf" Version="2026.12.25.1" />
+    <PackageReference Include="MosaicUIWpf.AvalonDock" Version="2026.12.25.1" />
+    <PackageReference Include="NAudio" Version="3.4.0" />
   </ItemGroup>
 
   <ItemGroup>
